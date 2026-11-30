@@ -1,11 +1,11 @@
 {
-  "about1": [
-    482,
-    449
+  "about-hiking": [
+    1200,
+    900
   ],
-  "about2": [
-    476,
-    444
+  "about-skijumping": [
+    1200,
+    900
   ],
   "api1": [
     1157,
@@ -147,6 +147,10 @@
     401,
     133
   ],
+  "kgp-conquer-poster": [
+    1440,
+    1002
+  ],
   "kgp-description": [
     1104,
     289
@@ -155,9 +159,29 @@
     1440,
     900
   ],
+  "kgp-list-map": [
+    1600,
+    1180
+  ],
+  "kgp-mobile": [
+    1600,
+    900
+  ],
   "kgp-mockup1": [
     1400,
     832
+  ],
+  "kgp-mockup2": [
+    1400,
+    788
+  ],
+  "kgp-moodboard": [
+    1600,
+    900
+  ],
+  "kgp-palette": [
+    1600,
+    900
   ],
   "kgp-peak": [
     1440,
@@ -170,10 +194,6 @@
   "kgp-weather": [
     1104,
     421
-  ],
-  "portfolio": [
-    526,
-    583
   ],
   "taskportal": [
     1600,

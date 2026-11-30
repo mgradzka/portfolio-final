@@ -1,6 +1,14 @@
 export type CaseBlock =
   | { type: 'text'; text: string }
   | { type: 'image'; src: string; alt: string; caption?: string }
+  /** Short muted loop from public/videos; the poster is an image from public/images */
+  | { type: 'video'; src: string; poster: string; alt: string; caption?: string }
+  /** Highlighted statement, e.g. the design goal */
+  | { type: 'callout'; label: string; text: string }
+  /** Bullet list with a bold lead-in per item */
+  | { type: 'list'; items: { title: string; text: string }[] }
+  /** Two-column table (e.g. inspiration → how it shows up in the app) */
+  | { type: 'table'; head: [string, string]; rows: [string, string][] }
 
 export interface CaseGroup {
   heading?: string
@@ -19,10 +27,17 @@ export interface CaseLink {
   icon: string
 }
 
+/** Which side of the work a project shows: pink = design, blue = code (used on the home page) */
+export interface Discipline {
+  label: string
+  kind: 'design' | 'code'
+}
+
 export interface CaseStudy {
   slug: string
   name: string
   role: string
+  disciplines: Discipline[]
   /** One-sentence summary used on cards and in meta descriptions */
   summary: string
   overview: string
@@ -36,86 +51,192 @@ export interface CaseStudy {
 
 const text = (value: string): CaseBlock => ({ type: 'text', text: value })
 const image = (src: string, alt: string, caption?: string): CaseBlock => ({ type: 'image', src, alt, caption })
+const video = (src: string, poster: string, alt: string, caption?: string): CaseBlock => ({
+  type: 'video',
+  src,
+  poster,
+  alt,
+  caption,
+})
+const callout = (label: string, value: string): CaseBlock => ({ type: 'callout', label, text: value })
+const list = (items: { title: string; text: string }[]): CaseBlock => ({ type: 'list', items })
+const table = (head: [string, string], rows: [string, string][]): CaseBlock => ({ type: 'table', head, rows })
 
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'korona-gor-polski',
     name: 'Korona Gór Polski',
-    role: 'Frontend Developer',
+    role: 'UI design & frontend',
+    disciplines: [
+      { label: 'UI design', kind: 'design' },
+      { label: 'Frontend', kind: 'code' },
+    ],
     summary:
-      'An interactive map of the Crown of Polish Mountains, where hikers track the 28 peaks they have climbed and check the summit weather.',
+      'A web app for hikers collecting the Crown of Polish Mountains, with the feel of an old mountain magazine: every peak on one map, summit weather and visible progress.',
     overview:
-      'Korona Gór Polski (the Crown of Polish Mountains) is a list of the highest peaks of 28 Polish mountain ranges. I built a web app where hikers can see every peak on a map, mark the ones they have climbed and check the summit weather, using data from public APIs.',
+      'Every peak of the Crown, with the feel of an old mountain magazine. A web app for hikers collecting the Crown of Polish Mountains — the highest peaks of 28 ranges. It puts every peak on one map, shows the weather on the summit, and turns each climb into visible progress. I designed it and built it.',
     tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Leaflet', 'REST APIs'],
-    cover: 'kgp-mockup1',
-    coverAlt: 'Korona Gór Polski app displayed on a laptop and a phone',
+    cover: 'kgp-mockup2',
+    coverAlt: 'Korona Gór Polski on a laptop, with the vintage map and the green progress panel, and on a phone, with the peak view for Rysy',
     links: [
       { label: 'Live demo', href: 'https://korona-gor-polski-mg.vercel.app/', icon: 'ph:arrow-square-out' },
       { label: 'Source code', href: 'https://github.com/mgradzka/korona-gor-polski', icon: 'ph:github-logo' },
     ],
     sections: [
       {
-        id: 'concept',
-        title: 'Concept',
+        id: 'goal',
+        title: 'The goal',
         groups: [
           {
-            heading: 'Map and peak list',
             blocks: [
               text(
-                'The home page combines a list of all 28 peaks with a topographic map. Users can search by peak or mountain range, filter the list by peaks they have or have not climbed, and select a peak on the list or the map. The map then flies to the peak and opens a card with a photo, a short description and a link to the peak page.',
+                'People collecting the Crown keep track of it in different places: a paper booklet, a spreadsheet, a note on the phone. Information about each peak is scattered too — the height in one place, the route in another, the weather somewhere else. I wanted one place where all 28 peaks live together, and where your own progress is the first thing you see.',
               ),
-              image('kgp-home', 'Home page with the peak list, the progress header and the topographic map with a peak card'),
+              callout('Design goal:', 'a collection of every peak in one place, with the feel of an old mountain magazine.'),
             ],
           },
         ],
       },
       {
-        id: 'data',
-        title: 'Data from APIs',
+        id: 'inspiration',
+        title: 'Inspiration',
         groups: [
           {
-            heading: 'Wikipedia',
             blocks: [
               text(
-                'There is no API for the Crown itself, so the only data kept in the repository is the list of peaks: name, official height, range and the title of the Wikipedia article. Everything else, such as descriptions, photos and summit coordinates, comes from the Wikipedia API.',
+                'I didn’t want another map app with blue pins. Hiking has a long printed history: travel posters, magazine covers, paper maps with contour lines and a key in the corner. I collected covers and posters from old mountain and travel magazines and looked at what they had in common.',
               ),
-              text(
-                'The data is fetched with the MediaWiki query API, which accepts many article titles in a single request, so all 28 peaks load in just two requests. The requests run in a React Server Component and the response is cached for 24 hours, so visitors never wait for Wikipedia.',
+              list([
+                {
+                  title: 'A limited palette with one warm accent.',
+                  text: 'On a 1970s National Geographic cover about the Pacific Crest Trail, the hikers’ red jackets are the only warm colour against a green forest.',
+                },
+                { title: 'Type as atmosphere.', text: 'Classic serif mastheads, small condensed capitals for the cover lines.' },
+                {
+                  title: 'Printed hiking maps.',
+                  text: 'Contour lines, muted colours and a key in the corner that explains every symbol.',
+                },
+                { title: 'The texture of print.', text: 'Faded colours, grain, paper.' },
+              ]),
+              text('These four ideas became the rules for the whole interface.'),
+              image(
+                'kgp-moodboard',
+                'Moodboard: a 1940s Great Northern Railway poster for Glacier National Park, the April 1938 cover of the Polish magazine Turystyka and the June 1971 National Geographic cover about the Pacific Crest Trail',
+                'Great Northern Railway poster, 1940s · Turystyka, April 1938, cover by Edmund Bartłomiejczyk · National Geographic, June 1971, cover photo by David Hiser',
               ),
-              image('kgp-peak', 'Peak page for Rysy with a mint duotone photo and a description from Wikipedia'),
-            ],
-          },
-          {
-            heading: 'Summit weather',
-            blocks: [
-              text(
-                'The weather comes from Open-Meteo. A forecast for a mountain is only useful when it describes the summit, not the valley, so I pass the height of the peak to the API, which then corrects the temperature for altitude. The forecast is cached for an hour and streamed in with Suspense, so the rest of the page does not wait for it.',
-              ),
-              image('kgp-weather', 'Current summit weather and a 7-day forecast for Śnieżka'),
             ],
           },
         ],
       },
       {
-        id: 'progress',
-        title: 'Tracking progress',
+        id: 'decisions',
+        title: 'Design decisions',
         groups: [
           {
-            heading: 'Saving climbed peaks',
+            blocks: [text('Each decision below comes with the way I built it.')],
+          },
+          {
+            heading: 'List and map as one view',
             blocks: [
               text(
-                'Climbed peaks and their dates are saved in localStorage, so the app works without an account. A small store built on React’s useSyncExternalStore keeps every component in sync, including other open tabs.',
+                'The home screen pairs a list of all 28 peaks with a topographic map. Pick a peak on either side and the map flies to it and opens a card with a photo, a short description and a link to the peak page.',
               ),
-              image('kgp-description', 'Peak description next to the pink “climbed” block with the date of the climb'),
+              image(
+                'kgp-list-map',
+                'Home page: the peak list with Babia Góra selected, the progress panel with 5 of 28 peaks climbed, and the vintage map with the peak card and the legend',
+              ),
             ],
           },
           {
-            heading: 'Celebrating a summit',
+            heading: 'All the facts, without a wait',
             blocks: [
               text(
-                'Progress is shown as 28 squares, one for each peak, and a large counter. Marking a peak as climbed is the most important action in the app, so it gets a small celebration: the counter rolls to the next number like a mechanical odometer, the square pops in pink, and pink rings spread from the peak on the map. The animations are plain CSS and switch off for users who prefer reduced motion.',
+                'There is no API for the Crown, so the repo keeps only names, heights and ranges. Descriptions, photos and coordinates come from the Wikipedia API, which accepts many titles at once: all 28 peaks load in two requests, run in a React Server Component and cached for 24 hours.',
               ),
-              image('kgp-progress', 'Progress header with the counter, 28 squares and statistics'),
+            ],
+          },
+          {
+            heading: 'A forecast for the summit, not the valley',
+            blocks: [
+              text(
+                'A mountain forecast is only useful when it describes the top. I pass each peak’s height to Open-Meteo, which corrects the temperature for altitude. The forecast is cached for an hour and streamed in with Suspense, so the rest of the page never waits for it.',
+              ),
+            ],
+          },
+          {
+            heading: 'Make every summit feel like an achievement',
+            blocks: [
+              text(
+                'Marking a peak as climbed is the most important action, so it gets a small celebration: the counter rolls like a mechanical odometer, a square pops into the grid, and rings spread from the peak on the map. The animations are plain CSS and switch off for people who prefer reduced motion.',
+              ),
+              video(
+                'kgp-conquer',
+                'kgp-conquer-poster',
+                'Selecting Rysy on the list, the map flying to it, and marking it as climbed: the counter rolls from 02 to 03, a square turns pink and rings spread from the peak',
+              ),
+            ],
+          },
+          {
+            heading: 'No account, no friction',
+            blocks: [
+              text(
+                'Climbed peaks and their dates are saved in the browser, so you can start without signing up. A small store on useSyncExternalStore keeps the counter, the squares, the map and the list in sync, even across open tabs.',
+              ),
+            ],
+          },
+          {
+            heading: 'On the phone, the summit comes first',
+            blocks: [
+              text(
+                'The moment that matters most, reaching the top, happens on a phone. There the app opens on the map with a bottom bar for peaks and progress, and each peak fills the screen with its summit weather and one large button to mark the climb.',
+              ),
+              image('kgp-mobile', 'Two phone screens: the map with the progress counter and legend, and the full-screen view of Śnieżka marked as climbed'),
+            ],
+          },
+        ],
+      },
+      {
+        id: 'visual-language',
+        title: 'Visual language',
+        groups: [
+          {
+            blocks: [
+              text('Each rule from the inspiration became a concrete choice in the interface.'),
+              table(
+                ['From old print', 'In the app'],
+                [
+                  [
+                    'Limited palette, one warm accent',
+                    'Muted green, dark ink and cream paper. Pink is the one warm accent: it marks your latest summit and the peak you have selected.',
+                  ],
+                  ['Serif mastheads', 'Instrument Serif for peak names, the big counter and the question „Ile już masz?”'],
+                  ['Small condensed capitals', 'Barlow Condensed for labels, heights and ranges'],
+                  ['Masthead rules', 'A double line under the header, „Nr 01 · 28 szczytów” like an issue number'],
+                  ['Printed paper maps', 'Topographic tiles warmed towards sepia, a key in the corner, cream background'],
+                  ['Texture of print', 'A fine paper grain over the whole interface'],
+                  ['Duotone photos', 'Peak photos printed in the app’s green'],
+                ],
+              ),
+              text(
+                'Both print effects are pure CSS: the vintage map is a filter on standard map tiles, and the grain is a noise texture generated in SVG, so there are no extra images to download.',
+              ),
+              text(
+                'Colour has meaning, not just mood. The map, the progress squares and the buttons share one code: mint means „to climb”, ink means „climbed”, pink marks the most recent summit. The legend on the map spells it out.',
+              ),
+              image('kgp-palette', 'Colour palette with five swatches, the three typefaces with samples, the map marker states and the progress squares'),
+            ],
+          },
+        ],
+      },
+      {
+        id: 'reflection',
+        title: 'Reflection',
+        groups: [
+          {
+            blocks: [
+              text(
+                'Working on design and code side by side let me judge the vintage look on real map tiles and real weather, not on a static mock-up. The hardest part was keeping the retro feel while making colour carry meaning: every tone had to look like old print and still tell you what you’ve climbed.',
+              ),
             ],
           },
         ],
@@ -126,6 +247,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'eridonna-webshop',
     name: 'Eridonna Webshop',
     role: 'Frontend Developer',
+    disciplines: [{ label: 'Shopify theme', kind: 'code' }],
     summary: 'A custom Shopify theme for a Slovak jewellery store, made dynamic with JavaScript and REST API endpoints.',
     overview:
       'A webshop for a Slovak jewellery store. In this project I developed a custom theme on Shopify and made it more dynamic by working with JavaScript and REST API endpoints.',
@@ -247,6 +369,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'task-portal',
     name: 'Task Portal',
     role: 'Full Stack Developer',
+    disciplines: [{ label: 'Full stack', kind: 'code' }],
     summary: 'A community portal for finding people who can help with small chores and errands, with its own database and user roles.',
     overview:
       'A task portal for a community to find people who can help with little chores and errands. It is a web application with its own database and three different types of users. Additional functions sit behind authorisation, such as adding and deleting tasks, and applying for a job.',
@@ -372,6 +495,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'plant-app',
     name: 'Plant App',
     role: 'Frontend Developer',
+    disciplines: [{ label: 'React app', kind: 'code' }],
     summary: 'An ordering app for house plants, built to practise working with React hooks.',
     overview:
       'A project created to practise working with React hooks. It is an ordering app where users can choose which plants should be delivered to their home.',

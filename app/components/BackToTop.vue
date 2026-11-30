@@ -17,7 +17,7 @@ const scrollToTop = () => {
 <template>
   <Transition name="fade">
     <button v-if="visible" type="button" class="to-top" @click="scrollToTop">
-      <Icon name="ph:arrow-up" size="1.5rem" aria-hidden="true" />
+      <Icon name="ph:arrow-up" size="1.25rem" aria-hidden="true" />
       <span class="visually-hidden">Back to top</span>
     </button>
   </Transition>
@@ -31,19 +31,32 @@ const scrollToTop = () => {
   z-index: 90;
   display: grid;
   place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  border: 1.5px solid var(--text-strong);
+  width: 3rem;
+  height: 3rem;
+  border: 0;
   border-radius: 50%;
-  background: var(--surface);
-  color: var(--pink-text);
-  box-shadow: var(--shadow);
+  background: #1a1a1a;
+  color: #fff;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Same as the dark pill buttons: ink, pink on hover, the arrow nudges up */
+.to-top :deep(svg) {
   transition: transform 0.2s ease;
 }
 
 .to-top:hover {
+  background: var(--pink-text);
+}
+
+.to-top:hover :deep(svg) {
   transform: translateY(-3px);
+}
+
+.to-top:focus-visible {
+  outline: 2px solid var(--blue-text);
+  outline-offset: 3px;
 }
 
 .fade-enter-active,

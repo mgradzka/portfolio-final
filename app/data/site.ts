@@ -5,9 +5,8 @@ export const contact = {
 }
 
 export const navigation = [
-  { to: '/', label: 'Home' },
+  { to: '/case-studies', label: 'Work' },
   { to: '/about', label: 'About' },
-  { to: '/case-studies', label: 'Case studies' },
   { to: '/contact', label: 'Contact' },
 ]
 

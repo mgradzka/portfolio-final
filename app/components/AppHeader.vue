@@ -4,7 +4,7 @@ import { navigation } from '~/data/site'
 const route = useRoute()
 const menuOpen = ref(false)
 
-const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
+const isActive = (to: string) => route.path.startsWith(to)
 
 watch(
   () => route.fullPath,
@@ -50,6 +50,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             </NuxtLink>
           </li>
         </ul>
+        <p class="status"><span class="status__dot" aria-hidden="true" />Open to work</p>
       </nav>
     </div>
   </header>
@@ -60,10 +61,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgb(235 235 235 / 0.85);
+  background: rgb(247 245 242 / 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgb(210 213 216 / 0.6);
+  font-family: Inter, system-ui, sans-serif;
 }
 
 .header__inner {
@@ -78,9 +79,18 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  color: #1a1a1a;
   text-decoration: none;
-  font-weight: 700;
-  color: var(--text-strong);
+}
+
+.logo__name {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.logo:hover .logo__name {
+  color: var(--pink-text);
 }
 
 .logo__mark {
@@ -90,6 +100,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   width: 2.5rem;
   height: 2.5rem;
   font-size: 0.875rem;
+  font-weight: 600;
   letter-spacing: 0.04em;
   isolation: isolate;
 }
@@ -110,48 +121,61 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 .logo__mark::after {
   inset: 0;
-  border: 1.5px solid var(--text-strong);
+  border: 1.5px solid #1a1a1a;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
 }
 
 .nav__list {
   display: flex;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .nav__link {
-  position: relative;
   display: inline-block;
   padding-block: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
+  color: #1a1a1a;
   text-decoration: none;
-  color: var(--text);
-  transition: color 0.2s;
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
 }
 
-.nav__link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.15rem;
-  height: 2px;
-  background: var(--pink);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
+.nav__link:hover {
+  color: var(--pink-text);
 }
 
-.nav__link:hover,
 .nav__link--active {
-  color: var(--text-strong);
+  text-decoration-line: underline;
 }
 
-.nav__link:hover::after,
-.nav__link--active::after {
-  transform: scaleX(1);
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  border-radius: 999px;
+  background: #e3f1f7;
+  color: var(--blue-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue-text);
 }
 
 .menu-toggle {
@@ -161,26 +185,27 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   background: none;
   border: 0;
   border-radius: var(--radius);
-  color: var(--text-strong);
+  color: #1a1a1a;
   cursor: pointer;
 }
 
 @media (max-width: 47.99rem) {
-  .logo__name {
-    display: none;
-  }
-
   .menu-toggle {
     display: block;
   }
 
+  /* Full-screen menu with big serif links */
   .nav {
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
     height: calc(100dvh - var(--header-height));
-    background: var(--bg);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 2rem var(--gutter);
+    background: #f7f5f2;
     visibility: hidden;
     opacity: 0;
     transform: translateY(-0.5rem);
@@ -198,12 +223,19 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
   .nav__list {
     flex-direction: column;
-    gap: 0.5rem;
-    padding: 2rem var(--gutter);
+    gap: 0.25rem;
   }
 
   .nav__link {
-    font-size: 1.375rem;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 2.75rem;
+    line-height: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav {
+    transition: none;
   }
 }
 </style>

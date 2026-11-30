@@ -19,9 +19,10 @@ const year = new Date().getFullYear()
 
 <style scoped>
 .footer {
-  background: var(--text);
-  color: #fff;
-  font-size: 0.8125rem;
+  background: #f7f5f2;
+  color: #5f5a54;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.875rem;
 }
 
 .footer__inner {
@@ -30,28 +31,30 @@ const year = new Date().getFullYear()
   align-items: center;
   justify-content: space-between;
   gap: 1rem 2rem;
-  padding-block: 1.5rem;
+  padding-block: 1.75rem 2.25rem;
+  border-top: 1px solid #1a1a1a;
+}
+
+.footer p {
+  margin: 0;
 }
 
 .footer__links {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .footer a {
-  color: #fff;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  color: #1a1a1a;
   text-decoration: none;
   text-underline-offset: 0.3em;
 }
 
 .footer a:hover {
+  color: var(--pink-text);
   text-decoration: underline;
-}
-
-.footer :focus-visible {
-  outline-color: var(--yellow-light);
 }
 </style>

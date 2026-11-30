@@ -25,7 +25,14 @@ export default defineNuxtConfig({
   },
 
   fonts: {
-    families: [{ name: 'Montserrat', provider: 'google', weights: [400, 500, 600, 700] }],
+    families: [
+      { name: 'Montserrat', provider: 'google', weights: [400, 500, 600, 700] },
+      // New home page: serif headlines and Inter for body text
+      // global: the pages use it through the --serif CSS variable, which @nuxt/fonts doesn't scan,
+      // so without this the font is never loaded and the browser falls back to Georgia
+      { name: 'Instrument Serif', provider: 'google', weights: [400], styles: ['normal', 'italic'], global: true },
+      { name: 'Inter', provider: 'google', weights: [400, 500, 600] },
+    ],
   },
 
   icon: {
