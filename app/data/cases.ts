@@ -64,6 +64,251 @@ const table = (head: [string, string], rows: [string, string][]): CaseBlock => (
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: 'cumulus-redesign',
+    name: 'Cumulus redesign',
+    role: 'UX/UI design',
+    disciplines: [
+      { label: 'UX research', kind: 'design' },
+      { label: 'UI design', kind: 'design' },
+    ],
+    summary:
+      'A redesign concept for the Cumulus sleeping bag shop: filters and product cards that let a buyer narrow 37 bags to the right few, and a product page that answers “will it fit?” on the first screen.',
+    overview:
+      'Cumulus is a Polish maker of high-end down sleeping bags. The shop has all the data a buyer needs, but makes it hard to use. I redesigned the product listing and the product page so a buyer can narrow 37 bags to the right few and know a bag will fit before adding it to the cart. Solo project, from audit to prototype, desktop only.',
+    tools: ['Figma', 'Usability testing', 'Prototyping'],
+    cover: 'cumulus-cover',
+    coverAlt:
+      'Redesigned product page for the X-Lite 200: a large product photo on the left, and on the right the price, comfort and weight boxes, “fits users up to 185 cm”, zip choice and the add to cart button',
+    links: [
+      {
+        label: 'Figma prototype',
+        href: 'https://www.figma.com/proto/B2TwgqRcFZqGANfMrjaVr6/Cumulus-redesign-concept?node-id=2135-31590&t=6s6uTL0tIdxnt46s-1&starting-point-node-id=2135%3A31590&show-proto-sidebar=1',
+        icon: 'ph:figma-logo',
+      },
+    ],
+    note: 'Unsolicited concept, not commissioned by Cumulus.',
+    sections: [
+      {
+        id: 'problem',
+        title: 'The problem',
+        groups: [
+          {
+            blocks: [
+              text(
+                'I audited the listing and the product page with one task in mind: find the lightest bag rated to –5 °C that fits someone 185 cm tall. Three things got in the way.',
+              ),
+              list([
+                {
+                  title: 'The numbers buyers compare are the smallest text on the card.',
+                  text: 'Comfort, limit and weight sit in 10 px grey.',
+                },
+                {
+                  title: 'Sorting hides inside the “Filters” button',
+                  text: 'as 12 arrow buttons, and the list never says how it is sorted.',
+                },
+                {
+                  title: 'The product page feels chaotic.',
+                  text: 'A full-screen landscape photo pushes the product below the fold, there are three “Add to cart” buttons, and the height a bag fits is row 7 of a collapsed technical table.',
+                },
+              ]),
+              image(
+                'cumulus-before-listing',
+                'The current Cumulus listing: product cards with the specs as small grey rows under each photo',
+                'Before: the current listing on cumulus.equipment, December 2026',
+              ),
+              image(
+                'cumulus-before-product',
+                'The current product page for Excuistic 1500: a full-screen photo of a hiker in the snow, with the product name below the fold',
+                'Before: the product page opens on a full-screen photo',
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: 'testing',
+        title: 'What testing showed',
+        groups: [
+          {
+            blocks: [
+              text(
+                'I watched a real user do the same task on the live site. Comparing two bags was quick, because the cards list specs in the same order. But they used the sort arrow in the wrong direction, and spent the longest time just finding out whether a bag would fit them.',
+              ),
+              callout('Two priorities:', 'make sorting and filtering obvious, and put “will it fit?” where people look.'),
+            ],
+          },
+        ],
+      },
+      {
+        id: 'decisions',
+        title: 'Key decisions',
+        groups: [
+          {
+            heading: 'Keep the technical language, make it readable',
+            blocks: [
+              text(
+                'Cumulus buyers know what comfort, limit and fill power mean. So the specs stay on every card, as the largest, darkest numbers.',
+              ),
+            ],
+          },
+          {
+            heading: 'Tags instead of taglines',
+            blocks: [
+              text(
+                'Cards used to mix seasons with marketing lines like “3 seasons, extremely light”, each written differently. Now every photo carries one tag from a single scale (Summer, 2 seasons, 2–3 seasons, 3 seasons, Winter, Expedition), so you see what a bag is for at a glance.',
+              ),
+            ],
+          },
+          {
+            heading: 'Filters in two layers',
+            blocks: [
+              text(
+                'The bar holds what most people use first: Down or Synthetic as instant chips, then Mass, Comfort and Price. Everything else (purpose, limit, fill weight, fill power and height) lives in a More filters panel. Every panel shows the result count before you apply, active filters appear as removable tags under the bar, and sorting sits apart on the right, because it is not a filter.',
+              ),
+            ],
+          },
+          {
+            heading: 'Answer “will it fit?” twice',
+            blocks: [
+              text(
+                'In the filters it is “Your height”, because people know their height, not a bag’s length. On the product page it is “Fits users up to 185 cm”, next to the temperatures, with a link to the configurator for anyone taller.',
+              ),
+            ],
+          },
+          {
+            heading: 'One clear structure, and let the photos work',
+            blocks: [
+              text(
+                'Cumulus has great photography, so the gallery takes the left column as a grid of product and outdoor shots. The buy box on the right stays in view while you scroll through them. Description, features and technical data move into accordions below the gallery, with specs as clean two-column tables.',
+              ),
+              video(
+                'cumulus-product-page',
+                'cumulus-product-page-poster',
+                'Scrolling the X-Lite 200 product page: the photo gallery moves while the buy box on the right stays in place, then the product description opens in an accordion',
+              ),
+            ],
+          },
+          {
+            heading: 'Never a dead end',
+            blocks: [
+              text(
+                'When no bag matches, or a model is almost right, the configurator steps in and says exactly what you can change.',
+              ),
+              image(
+                'cumulus-empty-state',
+                'Empty state for down, up to 500 g and winter: the active filters as grey tags, the message “Nie mamy śpiwora, który spełnia te warunki” and a full-width configurator banner',
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: 'iterations',
+        title: 'Iterations',
+        groups: [
+          {
+            blocks: [text('The biggest changes came from asking whether each control matched how buyers think.')],
+          },
+          {
+            heading: 'Mass filter: from checkboxes to a range',
+            blocks: [
+              text(
+                'Checkboxes let you pick “up to 500 g” and “up to 1000 g” at once, which means nothing. Presets plus a from–to range let you pick a quick step or an exact 1200–1500 g. The look changed with it: hard black boxes became soft pills, and the panel shows the result count before you apply.',
+              ),
+              image(
+                'cumulus-iteration-mass',
+                'Mass filter before and after: a checkbox list with up to 500, 750, 1000 and 1500 g, next to presets, from and to fields, a range slider and a “Pokaż 37 wyników” button',
+              ),
+            ],
+          },
+          {
+            heading: 'Comfort filter: from a range to a threshold',
+            blocks: [
+              text(
+                'Nobody shops for “–32 to 13 °C”. People think “I’ll sleep at –5”, so the filter became “–5 °C and below”.',
+              ),
+              image(
+                'cumulus-iteration-comfort',
+                'Comfort filter before and after: a from–to range from –32 to 13 °C with a slider, next to chips from “0 °C i niżej” to “–20 °C i niżej”',
+              ),
+            ],
+          },
+          {
+            heading: 'Product card: from small print to clear numbers',
+            blocks: [
+              text(
+                'The first card squeezed the name and price into one line, used smaller type and added a height box. Now the name gets its own line with the price below, the two spec boxes use larger numbers, and height moved to the filters and the product page, where buyers actually check fit.',
+              ),
+              image(
+                'cumulus-iteration-card',
+                'Excuistic 1500 product card before and after: a compact card with name and price on one line and three small spec boxes, next to a larger card with the name on its own line and two spec boxes',
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: 'design-system',
+        title: 'Design system',
+        groups: [
+          {
+            blocks: [
+              text(
+                'A small set of tokens (two typefaces, a short colour palette, a 5 px spacing scale) drives every component, from chips and filter panels to product cards. They share a few simple rules.',
+              ),
+              list([
+                { title: 'Chips pick one option,', text: 'checkboxes pick several.' },
+                { title: 'Only the main action on a screen is black.', text: 'Everything else steps back.' },
+                {
+                  title: 'Chips in the bar filter instantly;',
+                  text: 'panels apply on “Show X results”, so you see the count before you commit.',
+                },
+              ]),
+              image(
+                'cumulus-style-guide',
+                'Style guide: TT Norms Pro Compact and Cantata One with the type scale, seven colour swatches from Page to Applied filter, the 5 px spacing scale, radius values and components in use',
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: 'result',
+        title: 'The result',
+        groups: [
+          {
+            blocks: [
+              text(
+                'In the prototype you can go from 37 bags to 4 in a few clicks: a summer bag under 500 g, 900 FP down, fitting someone up to 185 cm. Then open the X-Lite 200 and see everything that matters on the first screen.',
+              ),
+              video(
+                'cumulus-filtering',
+                'cumulus-filtering-poster',
+                'Filtering in the prototype: choosing up to 500 g, then summer, a limit of 0 °C and below, 200 g of 900 FP down and height up to 185 cm in the More filters panel, with the result count dropping to 4, and opening the X-Lite 200',
+              ),
+              text(
+                'Try also a filter combination with no results. Instead of a blank page, you see which filters caused it and get a way out: remove one, or design your own bag.',
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: 'next',
+        title: 'What’s next',
+        groups: [
+          {
+            blocks: [
+              text(
+                'Mobile comes next: filters in a bottom sheet and a sticky cart bar. After that I would test the prototype on the same task, especially the fit check that failed on the live site.',
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'korona-gor-polski',
     name: 'Korona Gór Polski',
     role: 'UI design & frontend',

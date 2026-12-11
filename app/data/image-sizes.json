@@ -135,6 +135,50 @@
     954,
     262
   ],
+  "cumulus-before-details": [
+    1508,
+    1265
+  ],
+  "cumulus-before-listing": [
+    1575,
+    1268
+  ],
+  "cumulus-before-product": [
+    1600,
+    1261
+  ],
+  "cumulus-cover": [
+    1439,
+    955
+  ],
+  "cumulus-empty-state": [
+    1306,
+    954
+  ],
+  "cumulus-filtering-poster": [
+    1436,
+    1018
+  ],
+  "cumulus-iteration-card": [
+    775,
+    686
+  ],
+  "cumulus-iteration-comfort": [
+    767,
+    337
+  ],
+  "cumulus-iteration-mass": [
+    646,
+    408
+  ],
+  "cumulus-product-page-poster": [
+    1434,
+    1020
+  ],
+  "cumulus-style-guide": [
+    1600,
+    797
+  ],
   "erd": [
     1600,
     1148
